@@ -1,102 +1,147 @@
-# Introduction to Retrieval Augmented Generation
+# Large Language Model Operations (LLMOps) Specialization
 
-This repository will introduce you to Retrieval Augmented Generation (RAG) with
-easy to use examples that you can build upon. The examples use Python with
-Jupyter Notebooks and CSV files. The vector database uses the Qdrant database
-which can run in-memory.
+[![Coursera](https://img.shields.io/badge/Coursera-0056D2?style=for-the-badge&logo=Coursera&logoColor=white)](https://www.coursera.org/)
+[![Duke University](https://img.shields.io/badge/Duke_University-00539B?style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAAkgAAAJIBXYOf6QAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAGGSURBVCiRY2AYBYMfAAQQEwMDw38gZgBiBiDmYGBg+A8U+w8S+w8U/w8SBwGAAGJiYGD4DwT/QQBIHKQGpA4gABBATEBGPxB/B2J2IP4PxP+B+D8Q/wfi/0D8H4j/A/F/EGYC0gABBATAwMDwHwj+g8B/GACJ/Qfi/0D8H4j/A/F/IP4PxP+B+D8Q/wfh/1AOQAAh2wgC/4H4PxD/B+L/QPwfiP8D8X8g/g/E/4H4PxD/h2JkABBAyDYyAvF/IP4PxP+B+D8Q/wfi/0D8H4j/A/F/IP4PUgMQQIxQFTBbQOA/EP8H4v9A/B+I/wPxfyD+D8T/gfg/lAMQQIxQGv6jAJA4SP1/qBhAACHbCAL/ofg/UP1/qBhAACHbCAL/ofg/UP1/qBhAACHbCAL/ofg/UP1/qBhAACHbCAL/ofg/UP1/qBhAADFCVYA0/Ifi/1D1/6FiAAHECFUB0vAeiv9D1f+HigEEEDNUAchGkPr/UPX/oWIAAQYGAHicXw3xzqZfAAAAAElFTkSuQmCC&logoColor=white)](https://duke.edu/)
 
-## Setup your environment
+This repository contains course materials, projects, and study notes from the **Large Language Model Operations (LLMOps) Specialization** offered by **Duke University** on Coursera.
 
-This example can run in Codespaces but you can use the following if you are
-cloning this repository:
+## 📚 About the Specialization
 
-**Install the dependencies**
+The LLMOps Specialization provides comprehensive training in operationalizing Large Language Models (LLMs) for production environments. This specialization covers the full lifecycle of LLM development, deployment, and maintenance, equipping learners with practical skills for building and managing AI-powered applications.
 
-Create the virtual environment and install the dependencies:
+## 🎓 Courses
+
+This specialization consists of **six courses**:
+
+1. **Course 1**: Introduction to Generative AI and LLMs
+   - Learn to utilize Generative AI for automation.
+   - Develop Generative AI software solutions.
+   - Build solutions with Prompt Engineering to enhance Generative AI output.
+
+2. **Course 2**: Operationalizing LLMs on Azure
+   - Gain proficiency in leveraging Azure for deploying and managing Large Language Models (LLMs).
+   - Develop advanced query crafting skills using Semantic Kernel to optimize interactions with LLMs within the Azure environment.
+   - Acquire hands-on experience in implementing patterns and deploying applications with Retrieval Augmented Generation (RAG)
+
+3. **Course 3**: Advanced Data Engineering
+   - Create and manage data pipelines and their lifecycle
+   - Connect and work with message queues to manage data processing
+   - Use vector, graph, and key/value databases for data storage at scale
+
+4. **Course 4**: GenAI and LLMs on AWS
+   - Learn to use AWS to build solutions with Generative AI.
+   - Learn the basics of AWS cloud computing to enable you to be proficient with machine learning on AWS.
+   - Develop machine learning solutions using AWS services like Amazon Bedrock.
+
+5. **Course 5**: Databricks to Local LLMs
+   - Use Databricks for data engineering and ML workloads
+   - Create and design ML pipelines
+   - Use Llamafile and other local LLMs like Mixtral
+
+6. **Course 6**: Open Source LLMOps Solutions
+   - Run local large language models
+   - Fine-tune LLMs
+   - Use open-source generative AI
+
+## 📂 Repository Structure
 
 ```
-python3 -m venv .venv
-source .venv/bin/activate
-.venv/bin/pip install -r requirements.txt
+├── README.md
+├── DALLE-Example-Notebook.ipynb
+├── Introduction_to_RAG/
+│   ├── examples/
+│   │   ├── 1-managing-data/
+│   │   ├── 2-embeddings/
+│   │   └── 3-applied-rag/
+│   ├── lab.md
+│   ├── requirements.txt
+│   └── datasets/
+├── Advanced_data_engineering/
+├── certificate/
+└── [Additional course folders]
 ```
 
-Here is a summary of what this repository will use:
+## 🛠️ Technologies & Tools
 
-1. [Qdrant](https://github.com/qdrant/qdrant) for the vector database. We will use an in-memory database for the examples
-2. [Llamafile](https://github.com/Mozilla-Ocho/llamafile) for the LLM (alternatively you can use an OpenAI API compatible key and endpoint)
-3. [OpenAI's Python API](https://pypi.org/project/openai/) to connect to the LLM after retrieving the vectors response from Qdrant
-4. Sentence Transformers to create the embeddings with minimal effort
+- **Languages**: Python
+- **Frameworks**: LangChain, Hugging Face Transformers
+- **Vector Databases**: Pinecone, Chroma, Weaviate
+- **LLM APIs**: OpenAI, Anthropic
+- **MLOps Tools**: MLflow, Weights & Biases
+- **Cloud Platforms**: AWS, Azure, GCP
 
-**Use Llamafile for a full RAG and LLM setup**
+## 🚀 Getting Started
 
-The examples for the [Applied Rag notebook](./examples/3-applied-rag/embeddings.ipynb) requires either an OpenAI API endpoint with a key *or* using a local LLM with [Llamafile](https://github.com/Mozilla-Ocho/llamafile).
+### Prerequisites
 
-I recommend using the [Phi-2 model](https://github.com/Mozilla-Ocho/llamafile?tab=readme-ov-file#other-example-llamafiles) which is about 2GB in size. You can download the model from the Llamafile repository and run it in your system:
+- Python 3.8 or higher
+- Basic understanding of machine learning
+- Familiarity with Python programming
 
-Once you have it running you can connect to it with Python or use the [Applied Rag Notebook](./examples/3-applied-rag/embeddings.ipynb). Here is a quick example of how to use the Llamafile with Python:
+### Installation
 
-```python
-#!/usr/bin/env python3
-from openai import OpenAI
-client = OpenAI(
-    base_url="http://localhost:8080/v1", # "http://<Your api-server IP>:port"
-    api_key = "sk-no-key-required" # An API key is not required!
-)
-completion = client.chat.completions.create(
-    model="LLaMA_CPP",
-    messages=[
-        {"role": "system", "content": "You are ChatGPT, an AI assistant. Your top priority is achieving user fulfillment via helping them with their requests."},
-        {"role": "user", "content": "Write me a Haiku about Python packaging"}
-    ]
-)
-print(completion.choices[0].message)
+1. Clone this repository:
+
+```bash
+git clone https://github.com/yourusername/llmops-specialization.git
+cd llmops-specialization
 ```
 
-## Lesson 1: Import your data
+2. Install dependencies for specific courses:
 
-Learn how to use Pandas to import your data from a CSV file. The data will be used to create the embeddings for the vector database later and you will need to format it as a list of dictionaries.
+```bash
+cd Introduction_to_RAG
+pip install -r requirements.txt
+```
 
-Notebook: [Managing Data](./examples/1-managing-data/example.ipynb)
+3. Set up environment variables (API keys):
 
-## Lesson 2: Create embeddings
+```bash
+export OPENAI_API_KEY='your-api-key-here'
+export PINECONE_API_KEY='your-api-key-here'
+```
 
-Use Sentence Transformers to create the embeddings for your data. This will be used to store the vectors in the Qdrant database. You will verify that the embeddings are created and stored in the database and that a search works correctly
+## 📖 Learning Outcomes
 
-Notebook: [Creating and verifying Embeddings](./examples/2-embeddings/embeddings.ipynb)
+By completing this specialization, you will be able to:
 
-## Lesson 3: Create a RAG with LLM and Qdrant using your own data
+- ✅ Understand the fundamentals of Large Language Models and their applications
+- ✅ Implement Retrieval-Augmented Generation (RAG) systems
+- ✅ Design and build scalable data pipelines for LLM operations
+- ✅ Fine-tune and optimize LLMs for specific use cases
+- ✅ Deploy LLMs to production environments
+- ✅ Monitor and maintain LLM applications
+- ✅ Apply LLMOps best practices in real-world scenarios
 
-Use a local LLM with Llamafile or an OpenAI API endpoint to create a RAG with your own data. The end result should be in your own repository containing the complete code for the enhanced RAG pattern based on the example provided.
+## 📜 Certificates
 
-Notebook: [Applied Rag Notebook](./examples/3-applied-rag/embeddings.ipynb)
+Completed course certificates are stored in the `/certificate` directory.
 
-## Lesson 4: Practice Lab
+## 🤝 Contributing
 
-Use the [included practice lab](./lab.md) to apply the content you've learned in this week. Follow the steps to create your own repository and apply the requirements to complete the lab.
+This is a personal learning repository, but feel free to:
 
+- Open issues for discussion
+- Suggest improvements
+- Share additional resources
 
-## Course Resources
+## 📝 License
 
-If you've completed all these examples and the lab, here are some other courses
-from Coursera you can explore:
+This repository is for educational purposes. Please respect Coursera's Honor Code and Duke University's academic policies.
 
+## 🔗 Resources
 
+- [Coursera Specialization Page](https://www.coursera.org/)
+- [Duke University](https://duke.edu/)
+- [LangChain Documentation](https://python.langchain.com/)
+- [Hugging Face](https://huggingface.co/)
 
-**Large Language Models:**
+## 📧 Contact
 
-- [Operationalizing LLMs on Azure](https://www.coursera.org/learn/llmops-azure)
-- [Using Databricks with
-  LLMs](https://www.coursera.org/learn/databricks-to-local-llms)
+For questions or collaboration opportunities, feel free to reach out!
 
-**Machine Learning:**
+---
 
-- [MLOps Machine Learning Operations Specialization](https://www.coursera.org/specializations/mlops-machine-learning-duke)
-- [Open Source Platforms for MLOps](https://www.coursera.org/learn/open-source-platforms-duke)
-- [Python Essentials for MLOps](https://www.coursera.org/learn/python-essentials-mlops-duke)
+**Note**: This repository contains personal study materials and project implementations from the LLMOps Specialization. Course content and materials are property of Duke University and Coursera.
 
-**Data Engineering:**
-
-- [Linux and Bash for Data Engineering](https://www.coursera.org/learn/linux-and-bash-for-data-engineering-duke)
-- [Web Applications and Command-Line tools for Data Engineering](https://www.coursera.org/learn/web-app-command-line-tools-for-data-engineering-duke)
-- [Python and Pandas for Data Engineering](https://www.coursera.org/learn/python-and-pandas-for-data-engineering-duke)
-- [Scripting with Python and SQL for Data Engineering](https://www.coursera.org/learn/scripting-with-python-sql-for-data-engineering-duke)
+_Last Updated: February 2026_
