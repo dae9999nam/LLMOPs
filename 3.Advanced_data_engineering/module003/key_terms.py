@@ -1,0 +1,32 @@
+"""
+Vector database - A database optimized for storing and querying vector representations of data. Allows fast approximate nearest neighbor search on high-dimensional vector spaces.
+
+Semantic search - Searching based on the meaning and concepts of queries and documents, using vector embeddings to measure semantic similarity.
+
+Embedding model - A neural network model that converts text into vector representations that encode semantic meaning. Used to embed queries and documents.
+
+Collection - An organizing structure in a vector database that stores vectors along with metadata. Vectors are indexed and queried within a collection.
+
+Jaccard index - A metric for comparing similarity and diversity of sample sets. Used as a distance function for searches in vector databases.
+
+Filter - A parameter that allows narrowing down search results in a vector database based on metadata criteria.
+
+Benchmarking - The process of measuring and assessing performance of a system under a controlled reproducible workload.
+"""
+import math
+
+# Jaccard index function
+def jaccard_index(set1, set2):
+    intersection = len(set1.intersection(set2))
+    union = len(set1.union(set2))
+    return intersection / union
+
+doc1 = {"machine", "learning"} 
+doc2 = {"artificial", "intelligence"}
+
+print(jaccard_index(doc1, doc2)) # 0.0 - no similarity
+
+doc3 = {"trees", "forests"}
+doc4 = {"trees", "parks"} 
+
+print(jaccard_index(doc3, doc4)) # 0.5 - some similarity
