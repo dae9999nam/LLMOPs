@@ -23,14 +23,14 @@ python --version
 cd /Users/shyun/Desktop/백승현/HKU/Extra\ curricular/Coursera/LLMOps/3.Advanced_data_engineering
 
 # Create a virtual environment named 'venv'
-python -m venv venv
+python -m venv .venv
 ```
 
 ### 3. Activate Virtual Environment
 
 ```bash
 # Activate the virtual environment
-source venv/bin/activate
+source .venv/bin/activate
 
 # Your terminal prompt should now show (venv)
 ```
