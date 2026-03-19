@@ -81,3 +81,55 @@ fn main() {
     let kb = retrieve();
     generate(&kb); 
 }
+
+"""
+Prompt - Text input that provides context to guide model toward a specific response
+"""
+fn marco_polo(name: &str) {
+    if name == "Marco" {
+        println!("Polo");
+    } else {
+        println!("Marco");
+    }
+}
+
+fn main() {
+    let name = "Marco";
+    marco_polo(&name);
+
+    let name2 = "John"; 
+    marco_polo(&name2);
+}
+"""
+Few-shot learning - Training technique that learns from a small number of examples
+
+"Demonstrate processing string input in Rust by showing the output for calling marco_polo() on these names:
+Input: "Marco"
+
+Output: "Polo"
+Input: "John"
+Output: "Marco"
+Now run marco_polo on these names:
+"Alice"
+"Bob"
+Scratchpad
+
+"When running marco_polo(), use a scratchpad to show your intermediate thinking on what output would be generated for each name input. Use this name list:"
+"""
+
+
+"""
+Scratchpad - Space for model to show intermediate workings when generating outputs
+
+"When running marco_polo(), use a scratchpad to show your intermediate thinking on what output would be generated for each name input. Use this name list:"
+"Marco", "John", "Mary"
+"""
+
+"""
+Chain of thought - Prompting the model to detail its reasoning step-by-step
+"Explain step-by-step how the marco_polo function and main driver logic work in an ordered chain of thought:"
+"""
+
+"""
+Pattern recognition - Model capability that enables tuning outputs via prompt engineering
+"""
